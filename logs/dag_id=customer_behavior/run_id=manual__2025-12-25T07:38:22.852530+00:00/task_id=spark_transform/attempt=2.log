@@ -1,0 +1,50 @@
+[2025-12-25T07:40:33.718+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-25T07:40:33.744+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: customer_behavior.spark_transform manual__2025-12-25T07:38:22.852530+00:00 [queued]>
+[2025-12-25T07:40:33.752+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: customer_behavior.spark_transform manual__2025-12-25T07:38:22.852530+00:00 [queued]>
+[2025-12-25T07:40:33.752+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2025-12-25T07:40:33.762+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): spark_transform> on 2025-12-25 07:38:22.852530+00:00
+[2025-12-25T07:40:33.769+0000] {standard_task_runner.py:64} INFO - Started process 2740 to run task
+[2025-12-25T07:40:33.773+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'customer_behavior', 'spark_transform', 'manual__2025-12-25T07:38:22.852530+00:00', '--job-id', '30', '--raw', '--subdir', 'DAGS_FOLDER/customer_behavior_dag.py', '--cfg-path', '/tmp/tmprc3jvii4']
+[2025-12-25T07:40:33.776+0000] {standard_task_runner.py:91} INFO - Job 30: Subtask spark_transform
+[2025-12-25T07:40:33.821+0000] {task_command.py:426} INFO - Running <TaskInstance: customer_behavior.spark_transform manual__2025-12-25T07:38:22.852530+00:00 [running]> on host 794e86a245be
+[2025-12-25T07:40:33.881+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='customer_behavior' AIRFLOW_CTX_TASK_ID='spark_transform' AIRFLOW_CTX_EXECUTION_DATE='2025-12-25T07:38:22.852530+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-12-25T07:38:22.852530+00:00'
+[2025-12-25T07:40:33.882+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-25T07:40:33.890+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-12-25T07:40:33.891+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/shared/spark_jobs/customer_behavior_job.py']
+[2025-12-25T07:40:33.898+0000] {subprocess.py:86} INFO - Output:
+[2025-12-25T07:40:34.509+0000] {subprocess.py:93} INFO - WARNING: Using incubator modules: jdk.incubator.vector
+[2025-12-25T07:40:35.389+0000] {subprocess.py:93} INFO - Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+[2025-12-25T07:40:35.390+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2025-12-25T07:40:35.390+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2025-12-25T07:40:35.860+0000] {subprocess.py:93} INFO - 25/12/25 07:40:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2025-12-25T07:40:39.910+0000] {subprocess.py:93} INFO - Error processing data: 'function' object has no attribute 'functions'
+[2025-12-25T07:40:39.911+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-12-25T07:40:39.911+0000] {subprocess.py:93} INFO -   File "/opt/shared/spark_jobs/customer_behavior_job.py", line 70, in <module>
+[2025-12-25T07:40:39.912+0000] {subprocess.py:93} INFO -     .withColumn("rn", spark.sql.functions.row_number().over(window_spec)) \
+[2025-12-25T07:40:39.912+0000] {subprocess.py:93} INFO -                       ^^^^^^^^^^^^^^^^^^^
+[2025-12-25T07:40:39.912+0000] {subprocess.py:93} INFO - AttributeError: 'function' object has no attribute 'functions'
+[2025-12-25T07:40:40.090+0000] {subprocess.py:93} INFO - Using SPARK_MASTER=local[*]
+[2025-12-25T07:40:40.091+0000] {subprocess.py:93} INFO - Reading from /opt/shared/data/raw/transactions.csv
+[2025-12-25T07:40:40.091+0000] {subprocess.py:93} INFO - Using PROCESSED_DIR=/opt/shared/data/processed/customer_metrics
+[2025-12-25T07:40:40.091+0000] {subprocess.py:93} INFO - Using PROCESSED_FILE=/opt/shared/data/processed/customer_metrics.csv
+[2025-12-25T07:40:40.586+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-12-25T07:40:40.587+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-25T07:40:40.602+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-12-25T07:40:40.606+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=customer_behavior, task_id=spark_transform, run_id=manual__2025-12-25T07:38:22.852530+00:00, execution_date=20251225T073822, start_date=20251225T074033, end_date=20251225T074040
+[2025-12-25T07:40:40.616+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 30 for task spark_transform (Bash command failed. The command returned a non-zero exit code 1.; 2740)
+[2025-12-25T07:40:40.626+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-12-25T07:40:40.646+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-25T07:40:40.649+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

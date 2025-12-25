@@ -1,0 +1,27 @@
+[2025-12-24T22:33:43.727+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-24T22:33:43.760+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: customer_behavior.spark_transform manual__2025-12-24T22:33:41.019958+00:00 [queued]>
+[2025-12-24T22:33:43.769+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: customer_behavior.spark_transform manual__2025-12-24T22:33:41.019958+00:00 [queued]>
+[2025-12-24T22:33:43.770+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-12-24T22:33:43.782+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): spark_transform> on 2025-12-24 22:33:41.019958+00:00
+[2025-12-24T22:33:43.788+0000] {standard_task_runner.py:64} INFO - Started process 267 to run task
+[2025-12-24T22:33:43.791+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'customer_behavior', 'spark_transform', 'manual__2025-12-24T22:33:41.019958+00:00', '--job-id', '56', '--raw', '--subdir', 'DAGS_FOLDER/customer_behavior_dag.py', '--cfg-path', '/tmp/tmptq6kdsii']
+[2025-12-24T22:33:43.793+0000] {standard_task_runner.py:91} INFO - Job 56: Subtask spark_transform
+[2025-12-24T22:33:43.843+0000] {task_command.py:426} INFO - Running <TaskInstance: customer_behavior.spark_transform manual__2025-12-24T22:33:41.019958+00:00 [running]> on host 4a385b5a1545
+[2025-12-24T22:33:43.927+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='customer_behavior' AIRFLOW_CTX_TASK_ID='spark_transform' AIRFLOW_CTX_EXECUTION_DATE='2025-12-24T22:33:41.019958+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-12-24T22:33:41.019958+00:00'
+[2025-12-24T22:33:43.928+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-24T22:33:43.938+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-12-24T22:33:43.939+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/shared/spark_jobs/customer_behavior_job.py']
+[2025-12-24T22:33:43.947+0000] {subprocess.py:86} INFO - Output:
+[2025-12-24T22:33:44.809+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.11/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+[2025-12-24T22:33:46.721+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2025-12-24T22:33:46.722+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2025-12-24T22:33:46.963+0000] {subprocess.py:93} INFO - 25/12/24 22:33:46 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2025-12-24T22:34:04.382+0000] {subprocess.py:93} INFO - [Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 1) / 1]                                                                                [Stage 5:>                                                          (0 + 1) / 1]                                                                                Using PROCESSED_DIR=/opt/shared/data/processed/customer_metrics
+[2025-12-24T22:34:04.383+0000] {subprocess.py:93} INFO - Using PROCESSED_FILE=/opt/shared/data/processed/customer_metrics.csv
+[2025-12-24T22:34:04.384+0000] {subprocess.py:93} INFO - Wrote aggregated metrics to /opt/shared/data/processed/customer_metrics.csv
+[2025-12-24T22:34:04.859+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-12-24T22:34:04.860+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-24T22:34:04.888+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=customer_behavior, task_id=spark_transform, run_id=manual__2025-12-24T22:33:41.019958+00:00, execution_date=20251224T223341, start_date=20251224T223343, end_date=20251224T223404
+[2025-12-24T22:34:04.928+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-12-24T22:34:04.948+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-12-24T22:34:04.951+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

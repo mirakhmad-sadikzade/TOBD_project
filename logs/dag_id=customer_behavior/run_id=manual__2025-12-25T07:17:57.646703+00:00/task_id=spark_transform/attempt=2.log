@@ -1,0 +1,376 @@
+[2025-12-25T07:21:05.811+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-25T07:21:05.837+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: customer_behavior.spark_transform manual__2025-12-25T07:17:57.646703+00:00 [queued]>
+[2025-12-25T07:21:05.842+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: customer_behavior.spark_transform manual__2025-12-25T07:17:57.646703+00:00 [queued]>
+[2025-12-25T07:21:05.842+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2025-12-25T07:21:05.850+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): spark_transform> on 2025-12-25 07:17:57.646703+00:00
+[2025-12-25T07:21:05.856+0000] {standard_task_runner.py:64} INFO - Started process 729 to run task
+[2025-12-25T07:21:05.860+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'customer_behavior', 'spark_transform', 'manual__2025-12-25T07:17:57.646703+00:00', '--job-id', '15', '--raw', '--subdir', 'DAGS_FOLDER/customer_behavior_dag.py', '--cfg-path', '/tmp/tmpgcxt8yc1']
+[2025-12-25T07:21:05.863+0000] {standard_task_runner.py:91} INFO - Job 15: Subtask spark_transform
+[2025-12-25T07:21:05.907+0000] {task_command.py:426} INFO - Running <TaskInstance: customer_behavior.spark_transform manual__2025-12-25T07:17:57.646703+00:00 [running]> on host 794e86a245be
+[2025-12-25T07:21:05.970+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='customer_behavior' AIRFLOW_CTX_TASK_ID='spark_transform' AIRFLOW_CTX_EXECUTION_DATE='2025-12-25T07:17:57.646703+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-12-25T07:17:57.646703+00:00'
+[2025-12-25T07:21:05.971+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-25T07:21:05.981+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-12-25T07:21:05.982+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/shared/spark_jobs/customer_behavior_job.py']
+[2025-12-25T07:21:05.991+0000] {subprocess.py:86} INFO - Output:
+[2025-12-25T07:21:06.646+0000] {subprocess.py:93} INFO - WARNING: Using incubator modules: jdk.incubator.vector
+[2025-12-25T07:21:07.566+0000] {subprocess.py:93} INFO - Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+[2025-12-25T07:21:07.567+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2025-12-25T07:21:07.567+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2025-12-25T07:21:07.978+0000] {subprocess.py:93} INFO - 25/12/25 07:21:07 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2025-12-25T07:21:08.656+0000] {subprocess.py:93} INFO - 25/12/25 07:21:08 WARN StandaloneAppClient$ClientEndpoint: Failed to connect to master spark:7077
+[2025-12-25T07:21:08.657+0000] {subprocess.py:93} INFO - org.apache.spark.SparkException: Exception thrown in awaitResult:
+[2025-12-25T07:21:08.657+0000] {subprocess.py:93} INFO - 	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:53)
+[2025-12-25T07:21:08.657+0000] {subprocess.py:93} INFO - 	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:359)
+[2025-12-25T07:21:08.657+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+[2025-12-25T07:21:08.657+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.RpcEnv.setupEndpointRefByURI(RpcEnv.scala:102)
+[2025-12-25T07:21:08.657+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.RpcEnv.setupEndpointRef(RpcEnv.scala:110)
+[2025-12-25T07:21:08.658+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.client.StandaloneAppClient$ClientEndpoint$$anon$1.run(StandaloneAppClient.scala:110)
+[2025-12-25T07:21:08.658+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+[2025-12-25T07:21:08.658+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+[2025-12-25T07:21:08.658+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+[2025-12-25T07:21:08.658+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+[2025-12-25T07:21:08.659+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2025-12-25T07:21:08.659+0000] {subprocess.py:93} INFO - Caused by: java.lang.RuntimeException: java.io.InvalidClassException: org.apache.spark.rpc.netty.RpcEndpointVerifier$CheckExistence; local class incompatible: stream classdesc serialVersionUID = 5378738997755484868, local class serialVersionUID = 7789290765573734431
+[2025-12-25T07:21:08.659+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+[2025-12-25T07:21:08.659+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+[2025-12-25T07:21:08.659+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+[2025-12-25T07:21:08.659+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+[2025-12-25T07:21:08.659+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+[2025-12-25T07:21:08.660+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-25T07:21:08.660+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-25T07:21:08.660+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+[2025-12-25T07:21:08.660+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:123)
+[2025-12-25T07:21:08.660+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$deserialize$2(NettyRpcEnv.scala:299)
+[2025-12-25T07:21:08.660+0000] {subprocess.py:93} INFO - 	at scala.util.DynamicVariable.withValue(DynamicVariable.scala:62)
+[2025-12-25T07:21:08.660+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.deserialize(NettyRpcEnv.scala:352)
+[2025-12-25T07:21:08.660+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$deserialize$1(NettyRpcEnv.scala:298)
+[2025-12-25T07:21:08.660+0000] {subprocess.py:93} INFO - 	at scala.util.DynamicVariable.withValue(DynamicVariable.scala:62)
+[2025-12-25T07:21:08.661+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.deserialize(NettyRpcEnv.scala:298)
+[2025-12-25T07:21:08.661+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.RequestMessage$.apply(NettyRpcEnv.scala:646)
+[2025-12-25T07:21:08.661+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcHandler.internalReceive(NettyRpcEnv.scala:697)
+[2025-12-25T07:21:08.661+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcHandler.receive(NettyRpcEnv.scala:682)
+[2025-12-25T07:21:08.661+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportRequestHandler.processRpcRequest(TransportRequestHandler.java:163)
+[2025-12-25T07:21:08.661+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportRequestHandler.handle(TransportRequestHandler.java:109)
+[2025-12-25T07:21:08.661+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:140)
+[2025-12-25T07:21:08.661+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:53)
+[2025-12-25T07:21:08.662+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SimpleChannelInboundHandler.channelRead(SimpleChannelInboundHandler.java:99)
+[2025-12-25T07:21:08.662+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+[2025-12-25T07:21:08.662+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:08.662+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:08.662+0000] {subprocess.py:93} INFO - 	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:286)
+[2025-12-25T07:21:08.662+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+[2025-12-25T07:21:08.662+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:08.662+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:08.662+0000] {subprocess.py:93} INFO - 	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:103)
+[2025-12-25T07:21:08.663+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+[2025-12-25T07:21:08.663+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:08.663+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:08.663+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.util.TransportFrameDecoder.channelRead(TransportFrameDecoder.java:102)
+[2025-12-25T07:21:08.663+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+[2025-12-25T07:21:08.663+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:08.663+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:08.663+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1410)
+[2025-12-25T07:21:08.663+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+[2025-12-25T07:21:08.664+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:08.664+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:919)
+[2025-12-25T07:21:08.664+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+[2025-12-25T07:21:08.664+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+[2025-12-25T07:21:08.664+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+[2025-12-25T07:21:08.664+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+[2025-12-25T07:21:08.664+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+[2025-12-25T07:21:08.664+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+[2025-12-25T07:21:08.664+0000] {subprocess.py:93} INFO - 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+[2025-12-25T07:21:08.665+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+[2025-12-25T07:21:08.665+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2025-12-25T07:21:08.665+0000] {subprocess.py:93} INFO - 
+[2025-12-25T07:21:08.665+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.client.TransportResponseHandler.handle(TransportResponseHandler.java:216)
+[2025-12-25T07:21:08.665+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:145)
+[2025-12-25T07:21:08.665+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:55)
+[2025-12-25T07:21:08.665+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SimpleChannelInboundHandler.channelRead(SimpleChannelInboundHandler.java:99)
+[2025-12-25T07:21:08.665+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+[2025-12-25T07:21:08.666+0000] {subprocess.py:93} INFO - 	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:293)
+[2025-12-25T07:21:08.666+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:354)
+[2025-12-25T07:21:08.666+0000] {subprocess.py:93} INFO - 	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+[2025-12-25T07:21:08.666+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+[2025-12-25T07:21:08.666+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.util.TransportFrameDecoder.channelRead(TransportFrameDecoder.java:101)
+[2025-12-25T07:21:08.666+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+[2025-12-25T07:21:08.666+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1429)
+[2025-12-25T07:21:08.666+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+[2025-12-25T07:21:08.666+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamChannel.java:794)
+[2025-12-25T07:21:08.667+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:482)
+[2025-12-25T07:21:08.667+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:317)
+[2025-12-25T07:21:08.667+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:515)
+[2025-12-25T07:21:08.667+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:460)
+[2025-12-25T07:21:08.667+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+[2025-12-25T07:21:08.667+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+[2025-12-25T07:21:08.667+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1193)
+[2025-12-25T07:21:08.667+0000] {subprocess.py:93} INFO - 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+[2025-12-25T07:21:08.668+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+[2025-12-25T07:21:08.668+0000] {subprocess.py:93} INFO - 	... 1 more
+[2025-12-25T07:21:28.601+0000] {subprocess.py:93} INFO - 25/12/25 07:21:28 WARN StandaloneAppClient$ClientEndpoint: Failed to connect to master spark:7077
+[2025-12-25T07:21:28.606+0000] {subprocess.py:93} INFO - org.apache.spark.SparkException: Exception thrown in awaitResult:
+[2025-12-25T07:21:28.606+0000] {subprocess.py:93} INFO - 	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:53)
+[2025-12-25T07:21:28.607+0000] {subprocess.py:93} INFO - 	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:359)
+[2025-12-25T07:21:28.607+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+[2025-12-25T07:21:28.607+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.RpcEnv.setupEndpointRefByURI(RpcEnv.scala:102)
+[2025-12-25T07:21:28.607+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.RpcEnv.setupEndpointRef(RpcEnv.scala:110)
+[2025-12-25T07:21:28.607+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.client.StandaloneAppClient$ClientEndpoint$$anon$1.run(StandaloneAppClient.scala:110)
+[2025-12-25T07:21:28.607+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+[2025-12-25T07:21:28.607+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+[2025-12-25T07:21:28.608+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+[2025-12-25T07:21:28.608+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+[2025-12-25T07:21:28.608+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2025-12-25T07:21:28.608+0000] {subprocess.py:93} INFO - Caused by: java.lang.RuntimeException: java.io.InvalidClassException: org.apache.spark.rpc.netty.RpcEndpointVerifier$CheckExistence; local class incompatible: stream classdesc serialVersionUID = 5378738997755484868, local class serialVersionUID = 7789290765573734431
+[2025-12-25T07:21:28.608+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+[2025-12-25T07:21:28.608+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+[2025-12-25T07:21:28.608+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+[2025-12-25T07:21:28.608+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+[2025-12-25T07:21:28.608+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+[2025-12-25T07:21:28.608+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:123)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$deserialize$2(NettyRpcEnv.scala:299)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at scala.util.DynamicVariable.withValue(DynamicVariable.scala:62)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.deserialize(NettyRpcEnv.scala:352)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$deserialize$1(NettyRpcEnv.scala:298)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at scala.util.DynamicVariable.withValue(DynamicVariable.scala:62)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.deserialize(NettyRpcEnv.scala:298)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.RequestMessage$.apply(NettyRpcEnv.scala:646)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcHandler.internalReceive(NettyRpcEnv.scala:697)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcHandler.receive(NettyRpcEnv.scala:682)
+[2025-12-25T07:21:28.609+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportRequestHandler.processRpcRequest(TransportRequestHandler.java:163)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportRequestHandler.handle(TransportRequestHandler.java:109)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:140)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:53)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SimpleChannelInboundHandler.channelRead(SimpleChannelInboundHandler.java:99)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:286)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:28.610+0000] {subprocess.py:93} INFO - 	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:103)
+[2025-12-25T07:21:28.611+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+[2025-12-25T07:21:28.611+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:28.611+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:28.614+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.util.TransportFrameDecoder.channelRead(TransportFrameDecoder.java:102)
+[2025-12-25T07:21:28.614+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+[2025-12-25T07:21:28.614+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:28.614+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:28.614+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1410)
+[2025-12-25T07:21:28.614+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+[2025-12-25T07:21:28.614+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:28.614+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:919)
+[2025-12-25T07:21:28.615+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+[2025-12-25T07:21:28.615+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+[2025-12-25T07:21:28.615+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+[2025-12-25T07:21:28.615+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+[2025-12-25T07:21:28.615+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+[2025-12-25T07:21:28.615+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+[2025-12-25T07:21:28.616+0000] {subprocess.py:93} INFO - 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+[2025-12-25T07:21:28.616+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+[2025-12-25T07:21:28.616+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2025-12-25T07:21:28.616+0000] {subprocess.py:93} INFO - 
+[2025-12-25T07:21:28.616+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.client.TransportResponseHandler.handle(TransportResponseHandler.java:216)
+[2025-12-25T07:21:28.616+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:145)
+[2025-12-25T07:21:28.616+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:55)
+[2025-12-25T07:21:28.616+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SimpleChannelInboundHandler.channelRead(SimpleChannelInboundHandler.java:99)
+[2025-12-25T07:21:28.617+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+[2025-12-25T07:21:28.617+0000] {subprocess.py:93} INFO - 	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:293)
+[2025-12-25T07:21:28.617+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:354)
+[2025-12-25T07:21:28.617+0000] {subprocess.py:93} INFO - 	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+[2025-12-25T07:21:28.617+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+[2025-12-25T07:21:28.617+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.util.TransportFrameDecoder.channelRead(TransportFrameDecoder.java:101)
+[2025-12-25T07:21:28.617+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+[2025-12-25T07:21:28.618+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1429)
+[2025-12-25T07:21:28.618+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+[2025-12-25T07:21:28.618+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamChannel.java:794)
+[2025-12-25T07:21:28.618+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:482)
+[2025-12-25T07:21:28.618+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:317)
+[2025-12-25T07:21:28.618+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:515)
+[2025-12-25T07:21:28.618+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:460)
+[2025-12-25T07:21:28.618+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+[2025-12-25T07:21:28.619+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+[2025-12-25T07:21:28.619+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1193)
+[2025-12-25T07:21:28.619+0000] {subprocess.py:93} INFO - 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+[2025-12-25T07:21:28.619+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+[2025-12-25T07:21:28.619+0000] {subprocess.py:93} INFO - 	... 1 more
+[2025-12-25T07:21:48.593+0000] {subprocess.py:93} INFO - 25/12/25 07:21:48 WARN StandaloneAppClient$ClientEndpoint: Failed to connect to master spark:7077
+[2025-12-25T07:21:48.595+0000] {subprocess.py:93} INFO - org.apache.spark.SparkException: Exception thrown in awaitResult:
+[2025-12-25T07:21:48.595+0000] {subprocess.py:93} INFO - 	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:53)
+[2025-12-25T07:21:48.596+0000] {subprocess.py:93} INFO - 	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:359)
+[2025-12-25T07:21:48.596+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+[2025-12-25T07:21:48.596+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.RpcEnv.setupEndpointRefByURI(RpcEnv.scala:102)
+[2025-12-25T07:21:48.596+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.RpcEnv.setupEndpointRef(RpcEnv.scala:110)
+[2025-12-25T07:21:48.597+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.client.StandaloneAppClient$ClientEndpoint$$anon$1.run(StandaloneAppClient.scala:110)
+[2025-12-25T07:21:48.597+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+[2025-12-25T07:21:48.597+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+[2025-12-25T07:21:48.598+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+[2025-12-25T07:21:48.598+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+[2025-12-25T07:21:48.598+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2025-12-25T07:21:48.598+0000] {subprocess.py:93} INFO - Caused by: java.lang.RuntimeException: java.io.InvalidClassException: org.apache.spark.rpc.netty.RpcEndpointVerifier$CheckExistence; local class incompatible: stream classdesc serialVersionUID = 5378738997755484868, local class serialVersionUID = 7789290765573734431
+[2025-12-25T07:21:48.599+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+[2025-12-25T07:21:48.599+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+[2025-12-25T07:21:48.599+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+[2025-12-25T07:21:48.599+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+[2025-12-25T07:21:48.599+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+[2025-12-25T07:21:48.599+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-25T07:21:48.600+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-25T07:21:48.600+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+[2025-12-25T07:21:48.600+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:123)
+[2025-12-25T07:21:48.600+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$deserialize$2(NettyRpcEnv.scala:299)
+[2025-12-25T07:21:48.600+0000] {subprocess.py:93} INFO - 	at scala.util.DynamicVariable.withValue(DynamicVariable.scala:62)
+[2025-12-25T07:21:48.601+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.deserialize(NettyRpcEnv.scala:352)
+[2025-12-25T07:21:48.601+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$deserialize$1(NettyRpcEnv.scala:298)
+[2025-12-25T07:21:48.601+0000] {subprocess.py:93} INFO - 	at scala.util.DynamicVariable.withValue(DynamicVariable.scala:62)
+[2025-12-25T07:21:48.601+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcEnv.deserialize(NettyRpcEnv.scala:298)
+[2025-12-25T07:21:48.601+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.RequestMessage$.apply(NettyRpcEnv.scala:646)
+[2025-12-25T07:21:48.601+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcHandler.internalReceive(NettyRpcEnv.scala:697)
+[2025-12-25T07:21:48.601+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rpc.netty.NettyRpcHandler.receive(NettyRpcEnv.scala:682)
+[2025-12-25T07:21:48.602+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportRequestHandler.processRpcRequest(TransportRequestHandler.java:163)
+[2025-12-25T07:21:48.602+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportRequestHandler.handle(TransportRequestHandler.java:109)
+[2025-12-25T07:21:48.602+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:140)
+[2025-12-25T07:21:48.602+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:53)
+[2025-12-25T07:21:48.602+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SimpleChannelInboundHandler.channelRead(SimpleChannelInboundHandler.java:99)
+[2025-12-25T07:21:48.602+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+[2025-12-25T07:21:48.602+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:48.602+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:48.603+0000] {subprocess.py:93} INFO - 	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:286)
+[2025-12-25T07:21:48.603+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+[2025-12-25T07:21:48.603+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:48.603+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:48.603+0000] {subprocess.py:93} INFO - 	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:103)
+[2025-12-25T07:21:48.603+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+[2025-12-25T07:21:48.603+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:48.603+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:48.604+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.util.TransportFrameDecoder.channelRead(TransportFrameDecoder.java:102)
+[2025-12-25T07:21:48.604+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+[2025-12-25T07:21:48.604+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:48.604+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+[2025-12-25T07:21:48.604+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1410)
+[2025-12-25T07:21:48.604+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+[2025-12-25T07:21:48.604+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+[2025-12-25T07:21:48.605+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:919)
+[2025-12-25T07:21:48.605+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+[2025-12-25T07:21:48.605+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+[2025-12-25T07:21:48.605+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+[2025-12-25T07:21:48.605+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+[2025-12-25T07:21:48.605+0000] {subprocess.py:93} INFO - 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+[2025-12-25T07:21:48.605+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+[2025-12-25T07:21:48.606+0000] {subprocess.py:93} INFO - 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+[2025-12-25T07:21:48.606+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+[2025-12-25T07:21:48.606+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2025-12-25T07:21:48.606+0000] {subprocess.py:93} INFO - 
+[2025-12-25T07:21:48.606+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.client.TransportResponseHandler.handle(TransportResponseHandler.java:216)
+[2025-12-25T07:21:48.606+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:145)
+[2025-12-25T07:21:48.606+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:55)
+[2025-12-25T07:21:48.607+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SimpleChannelInboundHandler.channelRead(SimpleChannelInboundHandler.java:99)
+[2025-12-25T07:21:48.607+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+[2025-12-25T07:21:48.607+0000] {subprocess.py:93} INFO - 	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:293)
+[2025-12-25T07:21:48.607+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:354)
+[2025-12-25T07:21:48.607+0000] {subprocess.py:93} INFO - 	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+[2025-12-25T07:21:48.607+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+[2025-12-25T07:21:48.607+0000] {subprocess.py:93} INFO - 	at org.apache.spark.network.util.TransportFrameDecoder.channelRead(TransportFrameDecoder.java:101)
+[2025-12-25T07:21:48.607+0000] {subprocess.py:93} INFO - 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+[2025-12-25T07:21:48.608+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1429)
+[2025-12-25T07:21:48.608+0000] {subprocess.py:93} INFO - 	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+[2025-12-25T07:21:48.608+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamChannel.java:794)
+[2025-12-25T07:21:48.608+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:482)
+[2025-12-25T07:21:48.608+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:317)
+[2025-12-25T07:21:48.608+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:515)
+[2025-12-25T07:21:48.608+0000] {subprocess.py:93} INFO - 	at io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:460)
+[2025-12-25T07:21:48.608+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+[2025-12-25T07:21:48.608+0000] {subprocess.py:93} INFO - 	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+[2025-12-25T07:21:48.609+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1193)
+[2025-12-25T07:21:48.609+0000] {subprocess.py:93} INFO - 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+[2025-12-25T07:21:48.609+0000] {subprocess.py:93} INFO - 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+[2025-12-25T07:21:48.609+0000] {subprocess.py:93} INFO - 	... 1 more
+[2025-12-25T07:22:08.591+0000] {subprocess.py:93} INFO - 25/12/25 07:22:08 WARN StandaloneSchedulerBackend: Application ID is not initialized yet.
+[2025-12-25T07:22:08.607+0000] {subprocess.py:93} INFO - 25/12/25 07:22:08 ERROR StandaloneSchedulerBackend: Application has been killed. Reason: All masters are unresponsive! Giving up.
+[2025-12-25T07:22:09.034+0000] {subprocess.py:93} INFO - 25/12/25 07:22:09 WARN StandaloneAppClient$ClientEndpoint: Drop UnregisterApplication(null) because has not yet connected to master
+[2025-12-25T07:22:10.158+0000] {subprocess.py:93} INFO - Using SPARK_MASTER=spark://spark:7077
+[2025-12-25T07:22:10.158+0000] {subprocess.py:93} INFO - Reading from /opt/shared/data/raw/transactions.csv
+[2025-12-25T07:22:10.158+0000] {subprocess.py:93} INFO - Using PROCESSED_DIR=/opt/shared/data/processed/customer_metrics
+[2025-12-25T07:22:10.159+0000] {subprocess.py:93} INFO - Using PROCESSED_FILE=/opt/shared/data/processed/customer_metrics.csv
+[2025-12-25T07:22:10.159+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-12-25T07:22:10.159+0000] {subprocess.py:93} INFO -   File "/opt/shared/spark_jobs/customer_behavior_job.py", line 35, in <module>
+[2025-12-25T07:22:10.159+0000] {subprocess.py:93} INFO -     .getOrCreate()
+[2025-12-25T07:22:10.160+0000] {subprocess.py:93} INFO -      ^^^^^^^^^^^^^
+[2025-12-25T07:22:10.160+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.11/site-packages/pyspark/sql/session.py", line 560, in getOrCreate
+[2025-12-25T07:22:10.161+0000] {subprocess.py:93} INFO -     session = SparkSession(sc, options=self._options)
+[2025-12-25T07:22:10.161+0000] {subprocess.py:93} INFO -               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2025-12-25T07:22:10.161+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.11/site-packages/pyspark/sql/session.py", line 642, in __init__
+[2025-12-25T07:22:10.162+0000] {subprocess.py:93} INFO -     jsparkSession = jSparkSessionClass(self._jsc.sc(), options)
+[2025-12-25T07:22:10.162+0000] {subprocess.py:93} INFO -                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2025-12-25T07:22:10.162+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1627, in __call__
+[2025-12-25T07:22:10.162+0000] {subprocess.py:93} INFO -     return_value = get_return_value(
+[2025-12-25T07:22:10.163+0000] {subprocess.py:93} INFO -                    ^^^^^^^^^^^^^^^^^
+[2025-12-25T07:22:10.163+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.11/site-packages/py4j/protocol.py", line 327, in get_return_value
+[2025-12-25T07:22:10.163+0000] {subprocess.py:93} INFO -     raise Py4JJavaError(
+[2025-12-25T07:22:10.163+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.sql.classic.SparkSession.
+[2025-12-25T07:22:10.164+0000] {subprocess.py:93} INFO - : java.lang.IllegalStateException: Cannot call methods on a stopped SparkContext.
+[2025-12-25T07:22:10.164+0000] {subprocess.py:93} INFO - This stopped SparkContext was created at:
+[2025-12-25T07:22:10.164+0000] {subprocess.py:93} INFO - 
+[2025-12-25T07:22:10.164+0000] {subprocess.py:93} INFO - org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)
+[2025-12-25T07:22:10.165+0000] {subprocess.py:93} INFO - java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+[2025-12-25T07:22:10.165+0000] {subprocess.py:93} INFO - java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+[2025-12-25T07:22:10.165+0000] {subprocess.py:93} INFO - java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+[2025-12-25T07:22:10.165+0000] {subprocess.py:93} INFO - java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+[2025-12-25T07:22:10.165+0000] {subprocess.py:93} INFO - java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+[2025-12-25T07:22:10.165+0000] {subprocess.py:93} INFO - py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+[2025-12-25T07:22:10.166+0000] {subprocess.py:93} INFO - py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2025-12-25T07:22:10.166+0000] {subprocess.py:93} INFO - py4j.Gateway.invoke(Gateway.java:238)
+[2025-12-25T07:22:10.166+0000] {subprocess.py:93} INFO - py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+[2025-12-25T07:22:10.166+0000] {subprocess.py:93} INFO - py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+[2025-12-25T07:22:10.166+0000] {subprocess.py:93} INFO - py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+[2025-12-25T07:22:10.166+0000] {subprocess.py:93} INFO - py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+[2025-12-25T07:22:10.167+0000] {subprocess.py:93} INFO - java.base/java.lang.Thread.run(Thread.java:840)
+[2025-12-25T07:22:10.167+0000] {subprocess.py:93} INFO - 
+[2025-12-25T07:22:10.167+0000] {subprocess.py:93} INFO - And it was stopped at:
+[2025-12-25T07:22:10.167+0000] {subprocess.py:93} INFO - 
+[2025-12-25T07:22:10.168+0000] {subprocess.py:93} INFO - org.apache.spark.SparkContext$$anon$3.run(SparkContext.scala:2295)
+[2025-12-25T07:22:10.168+0000] {subprocess.py:93} INFO - 
+[2025-12-25T07:22:10.168+0000] {subprocess.py:93} INFO - The currently active SparkContext was created at:
+[2025-12-25T07:22:10.168+0000] {subprocess.py:93} INFO - 
+[2025-12-25T07:22:10.168+0000] {subprocess.py:93} INFO - (No active SparkContext.)
+[2025-12-25T07:22:10.168+0000] {subprocess.py:93} INFO - 
+[2025-12-25T07:22:10.169+0000] {subprocess.py:93} INFO - 	at org.apache.spark.SparkContext.assertNotStopped(SparkContext.scala:128)
+[2025-12-25T07:22:10.169+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.classic.SparkSession.<init>(SparkSession.scala:125)
+[2025-12-25T07:22:10.169+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.classic.SparkSession.<init>(SparkSession.scala:118)
+[2025-12-25T07:22:10.169+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+[2025-12-25T07:22:10.169+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+[2025-12-25T07:22:10.170+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+[2025-12-25T07:22:10.170+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+[2025-12-25T07:22:10.170+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+[2025-12-25T07:22:10.170+0000] {subprocess.py:93} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+[2025-12-25T07:22:10.170+0000] {subprocess.py:93} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2025-12-25T07:22:10.170+0000] {subprocess.py:93} INFO - 	at py4j.Gateway.invoke(Gateway.java:238)
+[2025-12-25T07:22:10.171+0000] {subprocess.py:93} INFO - 	at py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+[2025-12-25T07:22:10.171+0000] {subprocess.py:93} INFO - 	at py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+[2025-12-25T07:22:10.171+0000] {subprocess.py:93} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+[2025-12-25T07:22:10.171+0000] {subprocess.py:93} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+[2025-12-25T07:22:10.171+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2025-12-25T07:22:10.171+0000] {subprocess.py:93} INFO - 
+[2025-12-25T07:22:10.690+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-12-25T07:22:10.693+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-25T07:22:10.726+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-12-25T07:22:10.741+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=customer_behavior, task_id=spark_transform, run_id=manual__2025-12-25T07:17:57.646703+00:00, execution_date=20251225T071757, start_date=20251225T072105, end_date=20251225T072210
+[2025-12-25T07:22:10.759+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 15 for task spark_transform (Bash command failed. The command returned a non-zero exit code 1.; 729)
+[2025-12-25T07:22:10.806+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-12-25T07:22:10.837+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-25T07:22:10.845+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

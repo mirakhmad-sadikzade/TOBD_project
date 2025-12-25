@@ -1,0 +1,169 @@
+[2025-12-24T17:21:58.980+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-24T17:21:59.013+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: customer_behavior.spark_transform manual__2025-12-24T17:19:46.036384+00:00 [queued]>
+[2025-12-24T17:21:59.021+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: customer_behavior.spark_transform manual__2025-12-24T17:19:46.036384+00:00 [queued]>
+[2025-12-24T17:21:59.021+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2025-12-24T17:21:59.033+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): spark_transform> on 2025-12-24 17:19:46.036384+00:00
+[2025-12-24T17:21:59.037+0000] {standard_task_runner.py:64} INFO - Started process 734 to run task
+[2025-12-24T17:21:59.039+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'customer_behavior', 'spark_transform', 'manual__2025-12-24T17:19:46.036384+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/customer_behavior_dag.py', '--cfg-path', '/tmp/tmpv4fp1vd6']
+[2025-12-24T17:21:59.041+0000] {standard_task_runner.py:91} INFO - Job 5: Subtask spark_transform
+[2025-12-24T17:21:59.091+0000] {task_command.py:426} INFO - Running <TaskInstance: customer_behavior.spark_transform manual__2025-12-24T17:19:46.036384+00:00 [running]> on host 0a5c24925f12
+[2025-12-24T17:21:59.171+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='customer_behavior' AIRFLOW_CTX_TASK_ID='spark_transform' AIRFLOW_CTX_EXECUTION_DATE='2025-12-24T17:19:46.036384+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-12-24T17:19:46.036384+00:00'
+[2025-12-24T17:21:59.173+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-24T17:21:59.182+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-12-24T17:21:59.183+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /opt/shared/spark_jobs/customer_behavior_job.py']
+[2025-12-24T17:21:59.190+0000] {subprocess.py:86} INFO - Output:
+[2025-12-24T17:21:59.821+0000] {subprocess.py:93} INFO - /home/***/.local/lib/python3.11/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+[2025-12-24T17:22:02.829+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2025-12-24T17:22:02.830+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2025-12-24T17:22:03.234+0000] {subprocess.py:93} INFO - 25/12/24 17:22:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2025-12-24T17:22:11.357+0000] {subprocess.py:93} INFO - 25/12/24 17:22:11 WARN TaskSetManager: Lost task 0.0 in stage 0.0 (TID 0) (172.20.0.5 executor 0): java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = -6188971942555435033, local class serialVersionUID = 553100815431272095
+[2025-12-24T17:22:11.358+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+[2025-12-24T17:22:11.358+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+[2025-12-24T17:22:11.358+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+[2025-12-24T17:22:11.359+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+[2025-12-24T17:22:11.359+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+[2025-12-24T17:22:11.360+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+[2025-12-24T17:22:11.360+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+[2025-12-24T17:22:11.365+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-24T17:22:11.366+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-24T17:22:11.367+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+[2025-12-24T17:22:11.367+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+[2025-12-24T17:22:11.368+0000] {subprocess.py:93} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+[2025-12-24T17:22:11.368+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2025-12-24T17:22:11.368+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2025-12-24T17:22:11.369+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2025-12-24T17:22:11.369+0000] {subprocess.py:93} INFO - 
+[2025-12-24T17:22:11.395+0000] {subprocess.py:93} INFO - 25/12/24 17:22:11 ERROR TaskSetManager: Task 0 in stage 0.0 failed 4 times; aborting job
+[2025-12-24T17:22:11.658+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-12-24T17:22:11.659+0000] {subprocess.py:93} INFO -   File "/opt/shared/spark_jobs/customer_behavior_job.py", line 74, in <module>
+[2025-12-24T17:22:11.661+0000] {subprocess.py:93} INFO -     main()
+[2025-12-24T17:22:11.661+0000] {subprocess.py:93} INFO -   File "/opt/shared/spark_jobs/customer_behavior_job.py", line 25, in main
+[2025-12-24T17:22:11.663+0000] {subprocess.py:93} INFO -     .csv(RAW_PATH)
+[2025-12-24T17:22:11.663+0000] {subprocess.py:93} INFO -      ^^^^^^^^^^^^^
+[2025-12-24T17:22:11.666+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.11/site-packages/pyspark/sql/readwriter.py", line 740, in csv
+[2025-12-24T17:22:11.667+0000] {subprocess.py:93} INFO -     return self._df(self._jreader.csv(self._spark._sc._jvm.PythonUtils.toSeq(path)))
+[2025-12-24T17:22:11.667+0000] {subprocess.py:93} INFO -                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2025-12-24T17:22:11.667+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1322, in __call__
+[2025-12-24T17:22:11.668+0000] {subprocess.py:93} INFO -     return_value = get_return_value(
+[2025-12-24T17:22:11.668+0000] {subprocess.py:93} INFO -                    ^^^^^^^^^^^^^^^^^
+[2025-12-24T17:22:11.668+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py", line 179, in deco
+[2025-12-24T17:22:11.669+0000] {subprocess.py:93} INFO -     return f(*a, **kw)
+[2025-12-24T17:22:11.669+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^
+[2025-12-24T17:22:11.669+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.11/site-packages/py4j/protocol.py", line 326, in get_return_value
+[2025-12-24T17:22:11.669+0000] {subprocess.py:93} INFO -     raise Py4JJavaError(
+[2025-12-24T17:22:11.670+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JJavaError: An error occurred while calling o30.csv.
+[2025-12-24T17:22:11.670+0000] {subprocess.py:93} INFO - : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 3) (172.20.0.5 executor 0): java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = -6188971942555435033, local class serialVersionUID = 553100815431272095
+[2025-12-24T17:22:11.671+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+[2025-12-24T17:22:11.671+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+[2025-12-24T17:22:11.671+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+[2025-12-24T17:22:11.672+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+[2025-12-24T17:22:11.672+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+[2025-12-24T17:22:11.672+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+[2025-12-24T17:22:11.673+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+[2025-12-24T17:22:11.673+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-24T17:22:11.674+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-24T17:22:11.674+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+[2025-12-24T17:22:11.675+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+[2025-12-24T17:22:11.676+0000] {subprocess.py:93} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+[2025-12-24T17:22:11.676+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2025-12-24T17:22:11.676+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2025-12-24T17:22:11.677+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2025-12-24T17:22:11.677+0000] {subprocess.py:93} INFO - 
+[2025-12-24T17:22:11.677+0000] {subprocess.py:93} INFO - Driver stacktrace:
+[2025-12-24T17:22:11.678+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+[2025-12-24T17:22:11.678+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+[2025-12-24T17:22:11.678+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+[2025-12-24T17:22:11.678+0000] {subprocess.py:93} INFO - 	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+[2025-12-24T17:22:11.679+0000] {subprocess.py:93} INFO - 	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+[2025-12-24T17:22:11.679+0000] {subprocess.py:93} INFO - 	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+[2025-12-24T17:22:11.680+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+[2025-12-24T17:22:11.680+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+[2025-12-24T17:22:11.680+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+[2025-12-24T17:22:11.680+0000] {subprocess.py:93} INFO - 	at scala.Option.foreach(Option.scala:407)
+[2025-12-24T17:22:11.681+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+[2025-12-24T17:22:11.681+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
+[2025-12-24T17:22:11.681+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+[2025-12-24T17:22:11.682+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+[2025-12-24T17:22:11.682+0000] {subprocess.py:93} INFO - 	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+[2025-12-24T17:22:11.682+0000] {subprocess.py:93} INFO - 	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:989)
+[2025-12-24T17:22:11.683+0000] {subprocess.py:93} INFO - 	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
+[2025-12-24T17:22:11.684+0000] {subprocess.py:93} INFO - 	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2414)
+[2025-12-24T17:22:11.685+0000] {subprocess.py:93} INFO - 	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2433)
+[2025-12-24T17:22:11.685+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.executeTake(SparkPlan.scala:530)
+[2025-12-24T17:22:11.686+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.executeTake(SparkPlan.scala:483)
+[2025-12-24T17:22:11.686+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.CollectLimitExec.executeCollect(limit.scala:61)
+[2025-12-24T17:22:11.687+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.collectFromPlan(Dataset.scala:4333)
+[2025-12-24T17:22:11.687+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.$anonfun$head$1(Dataset.scala:3316)
+[2025-12-24T17:22:11.687+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.$anonfun$withAction$2(Dataset.scala:4323)
+[2025-12-24T17:22:11.688+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+[2025-12-24T17:22:11.688+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.$anonfun$withAction$1(Dataset.scala:4321)
+[2025-12-24T17:22:11.688+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+[2025-12-24T17:22:11.689+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+[2025-12-24T17:22:11.689+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+[2025-12-24T17:22:11.689+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+[2025-12-24T17:22:11.689+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+[2025-12-24T17:22:11.690+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.withAction(Dataset.scala:4321)
+[2025-12-24T17:22:11.690+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.head(Dataset.scala:3316)
+[2025-12-24T17:22:11.690+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.take(Dataset.scala:3539)
+[2025-12-24T17:22:11.691+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.csv.TextInputCSVDataSource$.infer(CSVDataSource.scala:111)
+[2025-12-24T17:22:11.691+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.csv.CSVDataSource.inferSchema(CSVDataSource.scala:64)
+[2025-12-24T17:22:11.692+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.csv.CSVFileFormat.inferSchema(CSVFileFormat.scala:62)
+[2025-12-24T17:22:11.692+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource.$anonfun$getOrInferFileFormatSchema$11(DataSource.scala:208)
+[2025-12-24T17:22:11.692+0000] {subprocess.py:93} INFO - 	at scala.Option.orElse(Option.scala:447)
+[2025-12-24T17:22:11.692+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource.getOrInferFileFormatSchema(DataSource.scala:205)
+[2025-12-24T17:22:11.693+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:407)
+[2025-12-24T17:22:11.693+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameReader.loadV1Source(DataFrameReader.scala:229)
+[2025-12-24T17:22:11.693+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameReader.$anonfun$load$2(DataFrameReader.scala:211)
+[2025-12-24T17:22:11.694+0000] {subprocess.py:93} INFO - 	at scala.Option.getOrElse(Option.scala:189)
+[2025-12-24T17:22:11.694+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameReader.load(DataFrameReader.scala:211)
+[2025-12-24T17:22:11.694+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameReader.csv(DataFrameReader.scala:538)
+[2025-12-24T17:22:11.694+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2025-12-24T17:22:11.695+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2025-12-24T17:22:11.695+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2025-12-24T17:22:11.695+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2025-12-24T17:22:11.696+0000] {subprocess.py:93} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2025-12-24T17:22:11.696+0000] {subprocess.py:93} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2025-12-24T17:22:11.696+0000] {subprocess.py:93} INFO - 	at py4j.Gateway.invoke(Gateway.java:282)
+[2025-12-24T17:22:11.696+0000] {subprocess.py:93} INFO - 	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2025-12-24T17:22:11.697+0000] {subprocess.py:93} INFO - 	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2025-12-24T17:22:11.697+0000] {subprocess.py:93} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2025-12-24T17:22:11.698+0000] {subprocess.py:93} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2025-12-24T17:22:11.698+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2025-12-24T17:22:11.698+0000] {subprocess.py:93} INFO - Caused by: java.io.InvalidClassException: org.apache.spark.scheduler.Task; local class incompatible: stream classdesc serialVersionUID = -6188971942555435033, local class serialVersionUID = 553100815431272095
+[2025-12-24T17:22:11.699+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectStreamClass.initNonProxy(Unknown Source)
+[2025-12-24T17:22:11.699+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+[2025-12-24T17:22:11.700+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+[2025-12-24T17:22:11.700+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readNonProxyDesc(Unknown Source)
+[2025-12-24T17:22:11.700+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readClassDesc(Unknown Source)
+[2025-12-24T17:22:11.701+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readOrdinaryObject(Unknown Source)
+[2025-12-24T17:22:11.701+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject0(Unknown Source)
+[2025-12-24T17:22:11.701+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-24T17:22:11.702+0000] {subprocess.py:93} INFO - 	at java.base/java.io.ObjectInputStream.readObject(Unknown Source)
+[2025-12-24T17:22:11.702+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaDeserializationStream.readObject(JavaSerializer.scala:87)
+[2025-12-24T17:22:11.702+0000] {subprocess.py:93} INFO - 	at org.apache.spark.serializer.JavaSerializerInstance.deserialize(JavaSerializer.scala:129)
+[2025-12-24T17:22:11.703+0000] {subprocess.py:93} INFO - 	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:579)
+[2025-12-24T17:22:11.704+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2025-12-24T17:22:11.704+0000] {subprocess.py:93} INFO - 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2025-12-24T17:22:11.705+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Unknown Source)
+[2025-12-24T17:22:11.705+0000] {subprocess.py:93} INFO - 
+[2025-12-24T17:22:12.167+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-12-24T17:22:12.168+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-24T17:22:12.181+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-12-24T17:22:12.185+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=customer_behavior, task_id=spark_transform, run_id=manual__2025-12-24T17:19:46.036384+00:00, execution_date=20251224T171946, start_date=20251224T172159, end_date=20251224T172212
+[2025-12-24T17:22:12.198+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 5 for task spark_transform (Bash command failed. The command returned a non-zero exit code 1.; 734)
+[2025-12-24T17:22:12.243+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-12-24T17:22:12.264+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-24T17:22:12.268+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

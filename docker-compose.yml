@@ -1,0 +1,93 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: bd6-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init/postgres:/docker-entrypoint-initdb.d
+      - pg_data:/var/lib/postgresql/data
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    container_name: bd6-airflow
+    restart: always
+    depends_on:
+      - postgres
+      - spark
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__FERNET_KEY: "o40lftO1lsRuYLsJqQPMaqP3K2gG9DoSIfPZtHl0+gE="
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+      AIRFLOW__WEBSERVER__DEFAULT_UI_TIMEZONE: "Europe/Moscow"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
+      AIRFLOW__WEBSERVER__RBAC: "True"
+      AIRFLOW_UID: "50000"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./data:/opt/shared/data
+      - ./spark_jobs:/opt/shared/spark_jobs
+    command: ["airflow", "standalone"]
+
+  spark:
+    image: apache/spark:3.5.0
+    container_name: bd6-spark-master
+    environment:
+      SPARK_MASTER_HOST: spark
+      SPARK_MASTER_PORT: 7077
+      SPARK_MASTER_WEBUI_PORT: 8080
+      SPARK_NO_DAEMONIZE: "true"
+    command: ["/opt/spark/sbin/start-master.sh"]
+    ports:
+      - "7077:7077"
+      - "8081:8080"
+    volumes:
+      - ./data:/opt/shared/data
+      - ./spark_jobs:/opt/shared/spark_jobs
+
+  spark-worker:
+    image: apache/spark:3.5.0
+    container_name: bd6-spark-worker
+    depends_on:
+      - spark
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+    command: ["/opt/spark/sbin/start-worker.sh", "spark://spark:7077"]
+    volumes:
+      - ./data:/opt/shared/data
+      - ./spark_jobs:/opt/shared/spark_jobs
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    container_name: bd6-streamlit
+    depends_on:
+      - postgres
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: dwh
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./streamlit_app:/app
+
+volumes:
+  pg_data:
+
